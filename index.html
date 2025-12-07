@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wisdom Behind Pain</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;600;700&family=Hind+Siliguri:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a237e; /* Midnight Blue */
+            --accent: #c5a059; /* Antique Gold */
+            --bg-paper: #fdfbf7; /* Warm Cream Paper */
+            --text-main: #2c3e50;
+            --text-light: #546e7a;
+            --border-pattern: 3px double var(--accent);
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: #555;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+            color: var(--text-main);
+        }
+
+        /* A4 Page Layout */
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 25mm;
+            margin: 0 auto 20px auto;
+            background-color: var(--bg-paper);
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            position: relative;
+            box-sizing: border-box;
+            page-break-after: always;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+
+        .page:last-child {
+            page-break-after: auto;
+        }
+
+        /* Decorative Corners */
+        .corner {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--accent);
+        }
+        .tl { top: 15px; left: 15px; border-right: none; border-bottom: none; }
+        .tr { top: 15px; right: 15px; border-left: none; border-bottom: none; }
+        .bl { bottom: 15px; left: 15px; border-right: none; border-top: none; }
+        .br { bottom: 15px; right: 15px; border-left: none; border-top: none; }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--primary);
+        }
+
+        .bismillah {
+            font-family: 'Amiri', serif;
+            text-align: center;
+            font-size: 1.5em;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        /* Cover Page */
+        .cover-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 5px solid var(--primary);
+            outline: 2px solid var(--accent);
+            outline-offset: -10px;
+            height: 245mm; /* Adjusted for padding */
+        }
+
+        .cover-title {
+            font-size: 3em;
+            line-height: 1.2;
+            margin: 20px 0;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .cover-subtitle {
+            font-size: 1.2em;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            font-weight: 400;
+            border-top: 1px solid var(--accent);
+            border-bottom: 1px solid var(--accent);
+            padding: 10px 0;
+            width: 80%;
+        }
+
+        .ornament {
+            font-size: 3em;
+            color: var(--accent);
+            margin: 30px 0;
+        }
+
+        /* Table of Contents */
+        .toc-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 40px;
+        }
+
+        .toc-item {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #ccc;
+            padding: 10px 0;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        /* Chapter Styles */
+        .chapter-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 15px;
+        }
+
+        .chapter-num {
+            font-family: 'Cinzel', serif;
+            color: var(--accent);
+            font-size: 1.2em;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .chapter-title {
+            font-size: 2em;
+            margin: 0;
+            color: var(--primary);
+        }
+
+        /* Content Boxes */
+        .narrative-box {
+            background: #f0f4f8;
+            padding: 20px;
+            border-left: 4px solid var(--primary);
+            margin-bottom: 20px;
+            font-style: italic;
+            color: #444;
+        }
+
+        .philosophy-box {
+            margin-bottom: 20px;
+        }
+
+        .lesson-box {
+            background: rgba(197, 160, 89, 0.1);
+            border: 1px solid var(--accent);
+            padding: 20px;
+            border-radius: 8px;
+            position: relative;
+            margin-top: 30px;
+        }
+
+        .lesson-label {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--accent);
+            color: white;
+            padding: 2px 15px;
+            font-size: 0.8em;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 4px;
+        }
+
+        /* Footer */
+        .footer {
+            position: absolute;
+            bottom: 25px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.8em;
+            color: #aaa;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+            width: 80%;
+            margin: 0 auto;
+        }
+
+        @media print {
+            body { background: none; margin: 0; padding: 0; }
+            .page { margin: 0; width: 100%; box-shadow: none; border: none; }
+            .cover-page { border: 5px solid var(--primary); outline: 2px solid var(--accent); }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page">
+        <div class="corner tl"></div><div class="corner tr"></div>
+        <div class="corner bl"></div><div class="corner br"></div>
+        
+        <div class="cover-page">
+            <div class="bismillah">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+            
+            <div class="ornament">۞</div>
+            
+            <h1 class="cover-title">THE WISDOM<br>BEHIND PAIN</h1>
+            <div style="font-size: 1.5em; color: var(--primary); font-family: 'Hind Siliguri';">কষ্টের পেছনের দর্শন</div>
+            
+            <div class="ornament">---</div>
+            
+            <div class="cover-subtitle">Decoding the Divine Logic<br>খিজির (আ.) ও মুসা (আ.)-এর ঘটনার আলোকে দুঃখ, ক্ষতি ও ট্র্যাজেডির রহস্য উন্মোচন।</div>
+            
+            <div style="margin-top: 50px;">
+                <p style="font-size: 0.9em; letter-spacing: 2px; text-transform: uppercase;">Written By</p>
+                <h3 style="margin: 0; color: var(--primary);">Ihtishamul Haque Naeem</h3>
+                <span style="color: var(--accent);">AI Engineer & Islamic Scholar</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="page">
+        <div class="corner tl"></div><div class="corner tr"></div>
+        <div class="corner bl"></div><div class="corner br"></div>
+
+        <div class="chapter-header">
+            <span class="chapter-title">TABLE OF CONTENTS</span>
+        </div>
+
+        <ul class="toc-list">
+            <li class="toc-item">
+                <span>০১. ভূমিকা: আমরা শুধু পিক্সেল দেখি</span>
+                <span>Page 03</span>
+            </li>
+            <li class="toc-item">
+                <span>০২. কেস স্টাডি ১: সেই ছিদ্র করা নৌকা</span>
+                <span>Page 04</span>
+            </li>
+            <li class="toc-item">
+                <span>০৩. কেস স্টাডি ২: নিষ্পাপ বালকের মৃত্যু</span>
+                <span>Page 05</span>
+            </li>
+            <li class="toc-item">
+                <span>০৪. কেস স্টাডি ৩: ভাঙা দেওয়াল নির্মাণ</span>
+                <span>Page 06</span>
+            </li>
+            <li class="toc-item">
+                <span>০৫. উপসংহার: তাওয়াক্কুল ও শান্তি</span>
+                <span>Page 07</span>
+            </li>
+        </ul>
+
+        <div style="margin-top: 50px; text-align: center; font-style: italic; color: #666;">
+            "আল্লাহ কাউকে তার সাধ্যের বাইরে বোঝা চাপিয়ে দেন না।"<br>— সূরা বাকারা: ২৮৬
+        </div>
+
+        <div class="footer">The Wisdom Behind Pain | Page 02</div>
+    </div>
+
+    <div class="page">
+        <div class="chapter-header">
+            <span class="chapter-num">CHAPTER 01</span>
+            <h2 class="chapter-title">THE PIXEL VS. THE PICTURE</h2>
+            <div style="font-family: 'Hind Siliguri'; font-size: 0.6em; margin-top: 5px;">আমরা শুধু পিক্সেল দেখি, আল্লাহ দেখেন পুরো ছবি</div>
+        </div>
+
+        <div class="narrative-box">
+            আপনি যখন একটি বিশাল পেইন্টিং এর খুব কাছে গিয়ে দাঁড়ান, তখন আপনি কী দেখেন? শুধুই কিছু অগোছালো রঙের দাগ বা 'পিক্সেল'। মনে হয়, শিল্পী হয়তো ভুল করেছেন। কিন্তু যখন আপনি ১০ কদম পিছিয়ে আসেন, তখন পুরো ছবিটি ফুটে ওঠে এবং আপনি সেই 'দাগ' গুলোর সৌন্দর্য বুঝতে পারেন।
+        </div>
+
+        <div class="philosophy-box">
+            <p>আমাদের জীবনটাও ঠিক এমনই। আমরা জীবনের ঘটনাগুলোকে <strong>‘বর্তমান’</strong> দিয়ে বিচার করি, কিন্তু আল্লাহ বিচার করেন <strong>‘ভবিষ্যৎ’</strong> বা <strong>‘পরিণতি’</strong> দিয়ে।</p>
+            <p>আমাদের জ্ঞান সীমিত (Limited), আর আল্লাহর জ্ঞান অসীম (Infinite)। আমরা দেয়ালের এপাশ দেখি, আল্লাহ দেয়ালের ওপাশ এবং তারপরের সবকিছু দেখেন। সূরা কাহাফের এই তিনটি ঘটনা আমাদের শেখায় যে, আপাতদৃষ্টিতে যা 'ক্ষতি' মনে হয়, তা আসলে 'সুরক্ষা' হতে পারে।</p>
+        </div>
+
+        <div class="lesson-box">
+            <span class="lesson-label">CORE PHILOSOPHY</span>
+            <p><strong>"You plan, and Allah plans. And Allah is the best of planners."</strong><br>
+            কষ্টের পেছনের উইজডম বুঝতে হলে আমাদের 'জাজমেন্ট' করার স্বভাব বন্ধ করতে হবে এবং 'ট্রাস্ট' (তাওয়াক্কুল) বাড়াতে হবে।</p>
+        </div>
+
+        <div class="footer">The Wisdom Behind Pain | Page 03</div>
+    </div>
+
+    <div class="page">
+        <div class="chapter-header">
+            <span class="chapter-num">CASE STUDY 01</span>
+            <h2 class="chapter-title">SHORT-TERM LOSS</h2>
+            <div style="font-family: 'Hind Siliguri'; font-size: 0.6em; margin-top: 5px;">সেই ছিদ্র করা নৌকা</div>
+        </div>
+
+        <div class="narrative-box">
+            <strong>ঘটনা:</strong> খিজির (আ.) গরিব মাঝিদের নৌকা ফুটো করে দিলেন। বাহ্যিক দৃষ্টিতে এটি ছিল নিষ্ঠুরতা। মাঝিরা হয়তো ভেবেছিল, "কেন আমাদের সাথেই এমন হলো? একে তো গরিব, তার ওপর নৌকাটাও নষ্ট হয়ে গেল!"
+        </div>
+
+        <div class="philosophy-box">
+            <p><strong>দর্শন (The Divine Logic):</strong> সামনে এক জালেম রাজা ছিল যে ভালো এবং নিখুঁত নৌকাগুলো জোর করে কেড়ে নিত। খিজির (আ.) নৌকাটি ফুটো করে সেটিকে 'ত্রুটিপূর্ণ' বানিয়ে দিলেন। ফলে রাজার সৈন্যরা ভাঙা নৌকাটি নিল না। ওই সামান্য 'ত্রুটি' থাকার কারণেই তাদের জীবিকার একমাত্র সম্বলটি রক্ষা পেল।</p>
+        </div>
+
+        <div class="lesson-box">
+            <span class="lesson-label">MODERN LESSON</span>
+            <p>আপনার জীবনে চাকরি চলে যাওয়া, ব্যবসায় লস হওয়া বা কোনো সুযোগ হাতছাড়া হওয়া—হয়তো আপনাকে বড় কোনো বিপদ থেকে বাঁচানোর জন্যই হয়েছে।</p>
+            <p><strong>শিক্ষা:</strong> যাকে আপনি আজ 'লস' ভাবছেন, সেটাই আসলে আপনার 'সুরক্ষা'। আল্লাহ ছোট ক্ষতি দিয়ে আপনাকে বড় ক্ষতি থেকে বাঁচান।</p>
+        </div>
+
+        <div class="footer">The Wisdom Behind Pain | Page 04</div>
+    </div>
+
+    <div class="page">
+        <div class="chapter-header">
+            <span class="chapter-num">CASE STUDY 02</span>
+            <h2 class="chapter-title">THE GREATER GOOD</h2>
+            <div style="font-family: 'Hind Siliguri'; font-size: 0.6em; margin-top: 5px;">নিষ্পাপ বালকের মৃত্যু</div>
+        </div>
+
+        <div class="narrative-box">
+            <strong>ঘটনা:</strong> খিজির (আ.) একটি শিশুকে হত্যা করলেন। এটি মুসা (আ.)-এর কাছে এবং আমাদের সাধারণ যুক্তিতে মেনে নেওয়া অসম্ভব। একটি নিষ্পাপ প্রাণ কেন যাবে?
+        </div>
+
+        <div class="philosophy-box">
+            <p><strong>দর্শন (The Divine Logic):</strong> আল্লাহ জানতেন এই শিশু বড় হয়ে তার নেককার বাবা-মায়ের জন্য ফিতনা, অবাধ্যতা এবং কুফরির কারণ হবে। যা তাদের ইহকাল ও পরকাল—উভয়ই ধ্বংস করত। তাই আল্লাহ চাইলেন তাদের ঈমান বাঁচাতে এবং এর বদলে তাদের এমন সন্তান দিতে যে তাদের প্রতি দয়ালু হবে।</p>
+        </div>
+
+        <div class="lesson-box">
+            <span class="lesson-label">MODERN LESSON</span>
+            <p>প্রিয়জন হারানো বা ব্রেকআপের যন্ত্রণা সহ্য করা কঠিন। কিন্তু আমরা জানি না, সেই মানুষটি বা সম্পর্কটি ভবিষ্যতে আমাদের জন্য জাহান্নামের কারণ হতো কিনা।</p>
+            <p><strong>শিক্ষা:</strong> আল্লাহ মাঝে মাঝে আমাদের থেকে কিছু 'কেড়ে নেন' আমাদের 'বাঁচানোর' জন্য। এই বিচ্ছেদ হয়তো আল্লাহর পক্ষ থেকে সবচেয়ে বড় উপহার।</p>
+        </div>
+
+        <div class="footer">The Wisdom Behind Pain | Page 05</div>
+    </div>
+
+    <div class="page">
+        <div class="chapter-header">
+            <span class="chapter-num">CASE STUDY 03</span>
+            <h2 class="chapter-title">DIVINE TIMING</h2>
+            <div style="font-family: 'Hind Siliguri'; font-size: 0.6em; margin-top: 5px;">ভাঙা দেওয়াল নির্মাণ</div>
+        </div>
+
+        <div class="narrative-box">
+            <strong>ঘটনা:</strong> একটি গ্রামের মানুষ খিজির (আ.) ও মুসা (আ.)-কে খাবার দিতে অস্বীকার করল। অথচ খিজির (আ.) সেই গ্রামেরই একটি ভাঙা দেওয়াল বিনামূল্যে ঠিক করে দিলেন।
+        </div>
+
+        <div class="philosophy-box">
+            <p><strong>দর্শন (The Divine Logic):</strong> ওই দেওয়ালের নিচে এতিমদের জন্য গুপ্তধন লুকানো ছিল। দেওয়ালটি যদি এখনই পড়ে যেত, তবে গ্রামবাসী তা লুটে নিত। আল্লাহ চাইলেন ওই এতিম শিশুরা বড় হোক, শক্তিশালী হোক, তারপর নিজেদের হক বুঝে নিক।</p>
+        </div>
+
+        <div class="lesson-box">
+            <span class="lesson-label">MODERN LESSON</span>
+            <p>আপনার দোয়া কবুল হতে দেরি হচ্ছে? আপনি প্রাণপণে চাইছেন কিন্তু পাচ্ছেন না? এর মানে আল্লাহ 'না' বলেননি।</p>
+            <p><strong>শিক্ষা:</strong> আল্লাহ সঠিক সময়ের <strong>(Divine Timing)</strong> অপেক্ষা করছেন। আপনি হয়তো সেই নেয়ামত বা সাফল্য সামলানোর জন্য এখনও প্রস্তুত নন। আল্লাহ আপনাকে আগে 'যোগ্য' বানাচ্ছেন, তারপর দেবেন।</p>
+        </div>
+
+        <div class="footer">The Wisdom Behind Pain | Page 06</div>
+    </div>
+
+    <div class="page">
+        <div class="chapter-header">
+            <span class="chapter-num">CONCLUSION</span>
+            <h2 class="chapter-title">TAWAKKUL</h2>
+            <div style="font-family: 'Hind Siliguri'; font-size: 0.6em; margin-top: 5px;">তাওয়াক্কুল মানে ফলাফলের ওপর সন্তুষ্টি</div>
+        </div>
+
+        <div class="philosophy-box">
+            <p>জীবন একটি অসম্পূর্ণ ধাঁধা (Puzzle)। আমরা শুধু একটি টুকরো হাতে নিয়ে বসে আছি, কিন্তু আল্লাহ পুরো ছবিটি দেখছেন। আমাদের কাজ হলো চেষ্টা করা, আর ফলাফলের জন্য আল্লাহর ওপর ভরসা করা।</p>
+        </div>
+
+        <h3>কষ্টের সময় শান্ত থাকার ৩টি প্র্যাকটিক্যাল টিপস:</h3>
+        
+        <ul style="list-style: none; padding: 0;">
+            <li style="background: #fdfbf7; border: 1px solid var(--accent); padding: 15px; margin-bottom: 15px; border-radius: 5px;">
+                <strong>১. জাজমেন্ট বন্ধ করুন:</strong> কোনো ঘটনা ঘটার সাথে সাথেই "এটা কেন হলো?" বা "এটা খারাপ হলো"—এমন লেবেল লাগাবেন না। বলুন, "খাইর (কল্যাণ) ইনশাআল্লাহ।"
+            </li>
+            <li style="background: #fdfbf7; border: 1px solid var(--accent); padding: 15px; margin-bottom: 15px; border-radius: 5px;">
+                <strong>২. 'যদি' (What if) বলা বন্ধ করুন:</strong> "যদি ওটা না করতাম, তবে এটা হতো না"—এই চিন্তা শয়তানের দরজা খুলে দেয়। যা হয়েছে, তা আল্লাহর হুকুমেই হয়েছে।
+            </li>
+            <li style="background: #fdfbf7; border: 1px solid var(--accent); padding: 15px; margin-bottom: 15px; border-radius: 5px;">
+                <strong>৩. দুআ আল-ইস্তিখারা:</strong> সিদ্ধান্ত নেওয়ার আগে আল্লাহর কাছে গাইডেন্স চান। এতে ফলাফল যাই হোক, আপনার মনে প্রশান্তি থাকবে।
+            </li>
+        </ul>
+
+        <div style="margin-top: 50px; text-align: center;">
+            <p style="font-family: 'Cinzel', serif; font-size: 1.2em; color: var(--primary);">THE END</p>
+            <div class="ornament" style="font-size: 1.5em; margin: 10px 0;">۞</div>
+            <p style="font-size: 0.9em; color: #777;">Connecting Faith with Logic</p>
+        </div>
+
+        <div class="footer">The Wisdom Behind Pain | Page 07</div>
+    </div>
+
+</body>
+</html>
